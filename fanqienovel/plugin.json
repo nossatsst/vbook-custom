@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "Fanqie Novel · 番茄小说",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://fanqienovel.com",
+    "regexp": "(https?://)?(www\\.)?fanqienovel\\.com/page/[0-9]+/?([?#].*)?",
+    "description": "Đọc nội dung công khai trên Fanqie Novel. Không mở khóa chương trả phí, chương bị khóa hoặc nội dung chỉ có trong ứng dụng. Tìm kiếm từ khóa có thể bị website giới hạn; có thể nhập URL truyện hoặc book ID.",
+    "locale": "zh-CN",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website Fanqie",
+      "default": "https://fanqienovel.com",
+      "mode": "select",
+      "values": ["https://fanqienovel.com"],
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 1000
+  }
+}

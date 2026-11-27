@@ -1,0 +1,17 @@
+# Local credentials and developer-server configuration
+.env
+.env.*
+!.env.example
+credentials.json
+servers.json
+.claude/
+
+# Local editor state and generated files
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
