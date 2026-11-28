@@ -32,7 +32,11 @@ function htmlEscape(value) {
 
 function requestPage(url) {
     var response = fetch(normalizeUrl(url), {
-        headers: { "Referer": BASE_URL + "/" },
+        headers: {
+            "Referer": BASE_URL + "/",
+            // Mobile SSR omits recommendations and the book's chapter list.
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        },
         timeout: 30000
     });
     if (!response || !response.ok) {
@@ -47,8 +51,43 @@ function responseFont(response) {
     return match ? match[1] : "";
 }
 
-// Read only the JSON object assigned by SSR; never evaluate website JavaScript.
-// Balanced scanning preserves 19-digit IDs as strings and ignores braces inside strings.
+// SSR occasionally contains bare undefined values. Replace only value tokens
+// outside JSON strings; JSON.parse still rejects expressions and executable code.
+function parseStateObject(source) {
+    var output = [];
+    var quoted = false;
+    var escaped = false;
+    var previous = "";
+    for (var i = 0; i < source.length; i++) {
+        var c = source.charAt(i);
+        if (quoted) {
+            output.push(c);
+            if (escaped) escaped = false;
+            else if (c === "\\") escaped = true;
+            else if (c === '"') quoted = false;
+            continue;
+        }
+        if (c === '"') {
+            quoted = true;
+        } else if (c === "u" && source.substr(i, 9) === "undefined" &&
+                (previous === ":" || previous === "[" || previous === ",")) {
+            var end = i + 9;
+            while (end < source.length && /\s/.test(source.charAt(end))) end++;
+            if (/[\]},]/.test(source.charAt(end)) && end < source.length) {
+                output.push("null");
+                previous = "l";
+                i += 8;
+                continue;
+            }
+        }
+        output.push(c);
+        if (!/\s/.test(c)) previous = c;
+    }
+    return JSON.parse(output.join(""));
+}
+
+// Read only the data object assigned by SSR; never evaluate website JavaScript.
+// Balanced scanning preserves quoted 19-digit IDs and ignores braces inside strings.
 function parseInitialState(script) {
     var marker = "window.__INITIAL_STATE__";
     var start = script.indexOf(marker);
@@ -73,7 +112,7 @@ function parseInitialState(script) {
             depth++;
         } else if (c === "}") {
             depth--;
-            if (depth === 0) return JSON.parse(script.substring(start, i + 1));
+            if (depth === 0) return parseStateObject(script.substring(start, i + 1));
         }
     }
     throw new Error("Dữ liệu trang Fanqie bị thiếu hoặc đã đổi định dạng.");
@@ -155,7 +194,9 @@ function readBook(input) {
 function coverUrl(value) {
     var url = textValue(value);
     if (url.indexOf("//") === 0) return "https:" + url;
-    return /^https?:\/\//i.test(url) ? url : "";
+    // The site's signed image URLs also work over HTTPS with the book referrer.
+    if (/^http:\/\//i.test(url)) url = "https:" + url.substring(5);
+    return /^https:\/\//i.test(url) ? url : "";
 }
 
 function bookCard(book, font) {

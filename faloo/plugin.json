@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "Faloo · 飞卢小说网",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://b.faloo.com",
+    "regexp": "(https?://)?b\\.faloo\\.com/(?:[0-9]+\\.html|html_[0-9]+_[0-9]+/?)(?:[?#].*)?",
+    "description": "Nguồn Faloo độc lập: tìm kiếm, danh mục, đầy đủ mục lục và đọc chương miễn phí công khai. Đánh dấu chương VIP; không hỗ trợ đăng nhập, mua chương hoặc API ứng dụng riêng.",
+    "locale": "zh-CN",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website Faloo",
+      "default": "https://b.faloo.com",
+      "values": ["https://b.faloo.com"],
+      "mode": "select",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 2000
+  }
+}

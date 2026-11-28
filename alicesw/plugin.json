@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "AliceSW · 爱丽丝书屋",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://www.alicesw.com",
+    "regexp": "(https?://)?(www\\.)?alicesw\\.com/books/[0-9]+/?([?#].*)?",
+    "description": "Nguồn AliceSW tiếng Trung, có nội dung R18/NSFW. Tìm tên truyện, phân trang và đọc chương được API cho phép; không mở khóa chương trả phí hay vượt đăng nhập.",
+    "locale": "zh-CN",
+    "type": "novel",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website AliceSW",
+      "default": "https://www.alicesw.com",
+      "values": ["https://www.alicesw.com"],
+      "mode": "select",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 1500
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "Sinodan · 第一版主",
+    "author": "nossatsst",
+    "version": 2,
+    "source": "https://www.sinodan.link",
+    "description": "中文小说目录与正文；仅使用公开 HTML，不绕过访问限制。",
+    "locale": "zh-CN",
+    "regexp": "(https?://)?www\\.sinodan\\.link/list/[1-9][0-9]*\\.html/?",
+    "type": "novel",
+    "nsfw": true,
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "page": "page.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "官方域名（不支持镜像）",
+      "default": "https://www.sinodan.link",
+      "values": ["https://www.sinodan.link"],
+      "mode": "select"
+    },
+    "thread_num": 1,
+    "delay": 1600
+  }
+}

@@ -1,6 +1,6 @@
 # Fanqie Novel · 番茄小说
 
-Extension độc lập cho **https://fanqienovel.com/**, nội dung tiếng Trung. Đây là **bản nguồn chưa xác nhận chạy trên vBook**, không phải gói đã kiểm thử hoàn chỉnh.
+Extension độc lập cho **https://fanqienovel.com/**, nội dung tiếng Trung. **Phiên bản 2 đã qua 27 trường hợp kiểm thử trên runtime vBook, được build và cài thành công lên Xiaomi Redmi K30 ngày 2026-11-28.** Việc cài đặt được xác nhận bằng phản hồi developer server; chưa xác nhận thao tác đọc bằng giao diện ứng dụng.
 
 ## Đã triển khai
 
@@ -21,7 +21,8 @@ Extension độc lập cho **https://fanqienovel.com/**, nội dung tiếng Trun
 4. Nếu Fanqie đổi font, cấu trúc SSR hoặc API, extension có thể cần cập nhật. Font chưa biết được báo lỗi thay vì giải mã bằng bảng không tương ứng.
 5. URL bìa có chữ ký và hạn dùng do website cấp; mỗi lần lấy dữ liệu sẽ nhận URL hiện tại.
 6. Chưa triển khai bình luận, gợi ý liên quan hoặc đăng nhập.
-7. Chưa có `plugin.zip`. Không dùng trình nén thủ công thay cho bước build/kiểm thử chính thức.
+7. Danh sách “Mới cập nhật” không có ảnh bìa trong dữ liệu website; các mục đó có thể hiển thị ảnh mặc định. Không tải riêng từng trang truyện chỉ để bổ sung bìa.
+8. Gói [plugin.zip](plugin.zip) được build bằng developer server vBook; không dùng trình nén thủ công thay cho bước build/kiểm thử chính thức.
 
 ## Cấu trúc
 
@@ -43,18 +44,33 @@ Mỗi script chạy trực tiếp có một hàm `execute`. Hai thư viện `con
 
 ## Kết quả kiểm tra hiện tại — 2026-11-28
 
-Đã lấy phản hồi trực tiếp từ website, không chạy JavaScript tải về:
+Đã chạy các script thật trên **Xiaomi Redmi K30** bằng CLI vBook, không thực thi JavaScript tải từ website:
 
-- Trang chủ: 6 đề cử nam, 6 đề cử nữ, 20 bản ghi cập nhật; danh sách cập nhật có thể chứa một truyện nhiều lần nên script loại trùng theo link.
-- Truyện `7069948840148732967`: có metadata và mục lục 351 chương.
-- Chương đầu `7069952706521236001`: có nội dung công khai với font `dc027189e0ba4cd`.
-- Chương cuối `7535344092251685400`: bị khóa; script được viết để từ chối trường hợp này.
-- Kho truyện: 18 kết quả ở trang 1 và 18 ở trang 2, không trùng book ID giữa hai trang mẫu.
-- Danh sách thể loại: API trả 260 bản ghi.
-- Bộ lọc thể loại `258`, mới nhất và hoàn thành: đều có 18 kết quả trong mẫu. Mẫu hoàn thành có `creation_status: 0`.
-- Hai bảng font trong mã nguồn đã đối chiếu đủ 362 ánh xạ mỗi bảng với kết quả phân tích hình dạng glyph.
-- Các file JS đã qua kiểm tra cú pháp `node --check`; đây không phải kiểm thử tương thích runtime Rhino/vBook.
-- CLI `connect` trả `ERROR: no server configured.` Vì chưa có URL developer server, **chưa chạy bất kỳ `execute` nào trên vBook**, chưa build và chưa cài đặt.
+- **27/27 trường hợp runtime đạt**, bao gồm cả lỗi dự kiến cho chương khóa, URL ngoài Fanqie, trang không hợp lệ và giới hạn tìm từ khóa.
+- Trang chủ có 6 tab; đề cử nam/nữ mỗi mục có 6 truyện. Mẫu cập nhật cuối có 20 truyện sau loại trùng; số lượng thay đổi theo dữ liệu trực tiếp.
+- Kho phổ biến: 18 truyện ở trang 1 và 18 ở trang 2, không trùng link; token tiếp theo lần lượt là chuỗi `"2"` và `"3"`.
+- Kho mới nhất, hoàn thành và thể loại `258` đều trả 18 truyện; các mục trong mẫu hoàn thành đều có tag `已完结`.
+- Thể loại trả 260 mục. Điều hướng thể loại từ trang chi tiết cũng trả dữ liệu thật.
+- Tìm bằng ID và URL trả đúng truyện; trang thứ hai kết thúc bằng danh sách rỗng và token `""`.
+- Truyện `7069948840148732967`: đủ 351 chương, đúng thứ tự; hai chương đầu đọc được. Chương `7535344092251685400` bị từ chối với thông báo khóa/trả phí.
+- Truyện `7617740782291651646`: đủ 365 chương tại thời điểm thử; chương đầu đọc được.
+- Nội dung ba chương công khai đã kiểm tra không còn PUA; tên chương trả về khớp mục lục.
+- Bìa kho truyện được trả bằng HTTPS; một bìa mẫu tải với Referer trang sách trả HTTP 200, ảnh JPEG 195×260.
+- Hai bảng font giữ nguyên 362 ánh xạ đã đối chiếu mỗi bảng.
+- **6/6 kiểm tra hồi quy helper** đạt với `node --test tests/fanqie-config.test.js` từ gốc kho. Đây là kiểm tra parser/URL thuần, không thay thế runtime vBook. Cả 9 file nguồn cũng qua `node --check`.
+
+### Sửa trong phiên bản 2
+
+- Đặt User-Agent desktop trong helper HTTP dùng chung: SSR mobile không cung cấp danh sách đề cử và mục lục đầy đủ.
+- SSR đôi lúc chứa giá trị trần `undefined`: chuyển riêng token giá trị ngoài chuỗi thành `null`, rồi dùng `JSON.parse`. Không dùng `eval`, không thay chữ `undefined` bên trong nội dung văn bản.
+- Chuẩn hóa URL bìa sang HTTPS, giữ nguyên đường dẫn và chữ ký.
+
+### Gói và cài đặt
+
+- Build bằng CLI chính thức: **18.936 byte**, 11 file, manifest phiên bản 2; kiểm tra ZIP không lỗi và nội dung trùng từng byte với manifest, icon và 9 file nguồn. Không có script chẩn đoán tạm.
+- SHA-256: `c94be6369667167f633bd418875326ca5975dd99f53c9a5e7344300c45fa5203`.
+- Cài lên Xiaomi Redmi K30: developer server trả **`[install] OK code=200`**.
+- Chưa kiểm tra hiển thị và thao tác đọc trực tiếp bằng giao diện ứng dụng sau cài đặt.
 
 ## Kiểm thử trên vBook
 

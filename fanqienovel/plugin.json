@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Fanqie Novel · 番茄小说",
     "author": "vBook Custom",
-    "version": 1,
+    "version": 2,
     "source": "https://fanqienovel.com",
     "regexp": "(https?://)?(www\\.)?fanqienovel\\.com/page/[0-9]+/?([?#].*)?",
     "description": "Đọc nội dung công khai trên Fanqie Novel. Không mở khóa chương trả phí, chương bị khóa hoặc nội dung chỉ có trong ứng dụng. Tìm kiếm từ khóa có thể bị website giới hạn; có thể nhập URL truyện hoặc book ID.",

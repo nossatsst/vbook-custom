@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "QBTR · 全本同人小说网",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://qbtr.cc",
+    "regexp": "(https?://)?(www\\.)?qbtr\\.cc/(tongren|changgui)/[0-9]+\\.html([?#].*)?",
+    "description": "Nguồn truyện tiếng Trung QBTR, danh mục có lẫn nội dung người lớn (NSFW). Hỗ trợ tìm tên bằng GBK, đồng nhân và truyện thường công khai; không vượt đăng nhập/xác minh.",
+    "locale": "zh-CN",
+    "type": "novel",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website QBTR",
+      "default": "https://qbtr.cc",
+      "values": ["https://qbtr.cc"],
+      "mode": "select",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 2000
+  }
+}

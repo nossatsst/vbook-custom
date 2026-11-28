@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "EPO18 · PO18 脸红心跳",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://wap.epo18.com",
+    "description": "Nguồn EPO18 độc lập, danh mục người lớn NSFW. Tìm tên tiếng Trung, danh mục, mục lục đầy đủ và chương công khai; không đăng nhập hoặc vượt hạn chế quyền đọc.",
+    "locale": "zh-CN",
+    "regexp": "(https?://)?wap\\.epo18\\.com/novel/[0-9]+\\.html(?:[?#].*)?",
+    "type": "novel",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website EPO18",
+      "default": "https://wap.epo18.com",
+      "values": ["https://wap.epo18.com"],
+      "mode": "select",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 2000
+  }
+}

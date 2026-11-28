@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "TRXS · 同人小说网",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://trxs.cc",
+    "regexp": "(https?://)?(www\\.)?trxs\\.cc/tongren/[0-9]+\\.html([?#].*)?",
+    "description": "Đọc truyện công khai trên trxs.cc. Hỗ trợ tìm tên tiếng Trung bằng GBK; không hỗ trợ nội dung khu vực thành viên hoặc vượt xác minh.",
+    "locale": "zh-CN",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website TRXS",
+      "default": "https://trxs.cc",
+      "values": ["https://trxs.cc"],
+      "mode": "select",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 2000
+  }
+}

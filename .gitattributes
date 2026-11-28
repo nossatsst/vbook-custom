@@ -1,0 +1,2 @@
+# Preserve the generated GBK table exactly as built into the verified ZIP.
+/po18gv/src/gbk.js -text whitespace=cr-at-eol

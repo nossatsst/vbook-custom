@@ -1,0 +1,20 @@
+load('config.js');
+
+function execute(url) {
+    try {
+        url = bookUrl(url);
+        var doc = httpDocument(url);
+        var chapters = [];
+        var seen = {};
+        doc.select('#list-chapterAll dd a[href]').forEach(function (el) {
+            var link = chapterUrl(el.attr('href'));
+            if (link.indexOf(url) !== 0 || !el.text() || seen[link]) throw new Error("Mục lục UU看書 sai truyện, thiếu tên hoặc trùng chương.");
+            seen[link] = true;
+            chapters.push({ name: el.text(), url: link, host: BASE_URL, lock: false, pay: false });
+        });
+        if (!chapters.length) throw new Error("Không có mục lục UU看書 công khai.");
+        return Response.success(chapters);
+    } catch (error) {
+        return errorResponse(error);
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "name": "XJDJ · Drama (thử nghiệm)",
+    "author": "vBook Custom",
+    "version": 1,
+    "source": "https://xjdj150.com",
+    "description": "Bản thử nghiệm cần phiên đăng nhập riêng. Chỉ phát tập miễn phí/đã mua/được thuê bao cho phép; giữ khóa trả phí. Danh mục công khai đã kiểm tra, chuỗi phát cần kiểm chứng sau khi nhập token cục bộ.",
+    "locale": "zh-CN",
+    "regexp": "(?:https?://)?xjdj150\\.com/html/#/video/drama/[a-f0-9]{24}/?",
+    "type": "video",
+    "nsfw": true,
+    "encrypt": false
+  },
+  "script": {
+    "config": "settings.js",
+    "home": "home.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "actions": {
+    "check_session": {
+      "name": "Kiểm tra phiên XJDJ",
+      "description": "Kiểm tra API trên một tập mẫu; chỉ hiện trạng thái, không hiển thị token hay URL phát. Không mua hoặc mở khóa tập.",
+      "script": "check.js"
+    }
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Website XJDJ",
+      "default": "https://xjdj150.com",
+      "values": ["https://xjdj150.com"],
+      "mode": "select"
+    },
+    "thread_num": 1,
+    "delay": 1800
+  }
+}
